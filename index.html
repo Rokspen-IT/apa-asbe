@@ -37,7 +37,7 @@ h1{margin:0;font-weight:800;font-size:clamp(54px,11vw,118px);line-height:1.02;co
 #rail button.open{background:var(--pink)}#rail button.open:hover{background:#f32c80}
 #rail button:disabled{cursor:default;color:#a9c9cc}
 #rail .lock svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}#rail .st{color:var(--gold);opacity:1}
-#menu #note{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;max-width:none;margin:0;padding:6px max(5vw,18px) 10px;font-size:13px;background:var(--teal);color:#cfe6e6}
+#menu #note strong,.fun strong{color:var(--gold)}#card .fun{margin:8px 0 0;font-size:15px;line-height:1.4}#menu #note{line-height:1.4;display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;max-width:none;margin:0;padding:6px max(5vw,18px) 10px;font-size:15px;background:var(--teal);color:#cfe6e6}
 
 /* hud */
 #hud{position:fixed;inset:0;pointer-events:none}
@@ -106,7 +106,7 @@ a.big{display:inline-block;text-decoration:none}.big.share{background:#0b6b4f;bo
  #map{width:96px;height:96px;right:10px;top:10px}#bars{width:96px;right:10px;top:114px}#top{right:114px;top:10px}#obj{left:10px;top:10px;max-width:calc(100vw - 180px);padding:7px 12px}#obj b{font-size:16px}
  #say p{font-size:18px}#prompt{bottom:190px}
 }
-@media(max-height:480px){#menu p{margin:4px 0 10px}#menu header{padding-top:10px}h1{font-size:52px}#menu #note{position:absolute;right:0;top:0;background:none;padding:8px 18px}#note span{display:none}#cta{flex-wrap:nowrap}#cta .big{font-size:17px;padding:6px 16px}#menu h1{font-size:44px}#card{padding:12px 18px}}
+@media(max-height:480px){#menu p{margin:4px 0 10px}#menu header{padding-top:10px}h1{font-size:52px}#menu #note{position:absolute;right:0;top:0;background:none;padding:8px 18px;width:min(330px,46vw);flex-direction:column;text-align:right}#note b{order:-1}#menu header p{display:none}#cta{flex-wrap:nowrap;margin:54px 0 6px}#cta .big{font-size:17px;padding:6px 16px}#menu h1{font-size:44px}#card{padding:12px 18px}}
 </style>
 </head>
 <body>
@@ -120,7 +120,7 @@ a.big{display:inline-block;text-decoration:none}.big.share{background:#0b6b4f;bo
   </header>
   <div>
     <div id="rail"></div>
-    <p id="note"><span>কাল্পনিক ব্যঙ্গাত্মক কার্টুন গেম। সব সংলাপ ও মিশন বানানো, কণ্ঠ কম্পিউটারের তৈরি। কোনো দল বা ব্যক্তির সঙ্গে সম্পর্ক নেই।</span><b>Made by <a class="made" href="https://github.com/Rokspen-IT" target="_blank" rel="noopener">RokspenIT</a></b></p>
+    <p id="note"><span>এই গেমটি <strong>শুধুই মজার জন্য</strong> তৈরি একটি কাল্পনিক কার্টুন। কোনো ব্যক্তি বা দলকে আঘাত করা এর উদ্দেশ্য নয়। কণ্ঠ কম্পিউটারের তৈরি।</span><b>Made by <a class="made" href="https://github.com/Rokspen-IT" target="_blank" rel="noopener">RokspenIT</a></b></p>
   </div>
 </div>
 
@@ -139,7 +139,7 @@ a.big{display:inline-block;text-decoration:none}.big.share{background:#0b6b4f;bo
   <div id="hug" hidden><p></p><div id="track"><div id="zone"></div><div id="mark"></div></div></div>
   <div id="cap" hidden><b></b><p></p></div>
   <div id="cnt" hidden></div>
-  <p id="fic">কাল্পনিক ব্যঙ্গাত্মক কার্টুন। সব সংলাপ ও মিশন বানানো,<br>কণ্ঠ কম্পিউটারের তৈরি।</p>
+  <p id="fic">শুধুই মজার জন্য তৈরি কাল্পনিক কার্টুন।<br>কণ্ঠ কম্পিউটারের তৈরি।</p>
   <div id="snd">শব্দ শুনতে ক্লিক করুন</div>
   <button id="skip">এড়িয়ে যান</button>
   <div id="pick" hidden></div>
@@ -1178,7 +1178,7 @@ function mission10(k){
     await shot([-7,6,24],[0,1,33],3);await say('পুলিশ','আসেন, গাড়িতে ওঠেন। আস্তে, মাথা সাবধানে।');p.h.pose='';off.pose='talk';await say('আপা','লাগেজটা কেউ একটু ধরেন... পানের বাটা আছে।');await say('জনতা','আপা আসছিল! শেষ পর্যন্ত আসছিল!');p.h.g.visible=false;let go=0;w.ups.push(dt=>{if(go){go=Math.min(7,go+dt*2.5);jeep.position.x+=go*dt}});go=.1;Snd.tone(620,.5,.09,'sine',0,880);shot([-6,3,34],[2,1.2,40]);await Promise.all([shot([-6,8,30],[10,1,40],3.6),after(3.6)]);finale(k)})();
 }
 function finale(k){G.mode='end';Snd.win();store.d.stars[k]=3;store.save();const n=MISSIONS.reduce((a,_,i)=>a+(store.d.stars[i]||0),0);
-  panel(`<h2>সমাপ্ত</h2><p>আপা এসেছিলেন। মোট তারা ${bn(n)}/${bn(MISSIONS.length*3)}</p><div class="credits"><div>${['<b>আপা আসবে</b>','একটি কাল্পনিক ব্যঙ্গাত্মক কার্টুন গেম','সব সংলাপ ও মিশন বানানো','','<b>অভিনয়ে</b>','আপা','মোদি দাদা','অটোর মামা','চ্যানেল ৪২০-এর টিম','ক্যাম্পের সৈনিকেরা','হাটের জনতা','এনসিপি, বিএনপি, জামায়াত, ছাত্রদল','ধানমন্ডির পুলিশ','দারোয়ান চাচা','','<b>বিশেষ ধন্যবাদ</b>','চারটা রাগী ছাগল','একটা শান্ত গরু','সেই কলাগাছ','','খেলার জন্য ধন্যবাদ!'].map(t=>`${t||'&nbsp;'}<br>`).join('')}</div></div><p class="by">Made by <a class="made" href="https://github.com/Rokspen-IT" target="_blank" rel="noopener">RokspenIT</a></p>`,[['মেনু',menu],['আবার খেলুন',()=>{G.tries=0;G.cp=0;start(k)},1]]);shareBtn(k)}
+  panel(`<h2>সমাপ্ত</h2><p>আপা এসেছিলেন। মোট তারা ${bn(n)}/${bn(MISSIONS.length*3)}</p><div class="credits"><div>${['<b>আপা আসবে</b>','একটি কাল্পনিক ব্যঙ্গাত্মক কার্টুন গেম','সব সংলাপ ও মিশন বানানো','','<b>অভিনয়ে</b>','আপা','মোদি দাদা','অটোর মামা','চ্যানেল ৪২০-এর টিম','ক্যাম্পের সৈনিকেরা','হাটের জনতা','এনসিপি, বিএনপি, জামায়াত, ছাত্রদল','ধানমন্ডির পুলিশ','দারোয়ান চাচা','','<b>বিশেষ ধন্যবাদ</b>','চারটা রাগী ছাগল','একটা শান্ত গরু','সেই কলাগাছ','','খেলার জন্য ধন্যবাদ!'].map(t=>`${t||'&nbsp;'}<br>`).join('')}</div></div><p class="by">Made by <a class="made" href="https://github.com/Rokspen-IT" target="_blank" rel="noopener">RokspenIT</a></p><p class="fun">এই গেমটি <strong>শুধুই মজার জন্য</strong> তৈরি একটি কাল্পনিক কার্টুন। কোনো ব্যক্তি বা দলকে আঘাত করা এর উদ্দেশ্য নয়। কণ্ঠ কম্পিউটারের তৈরি।</p>`,[['মেনু',menu],['আবার খেলুন',()=>{G.tries=0;G.cp=0;start(k)},1]]);shareBtn(k)}
 
 /* ================= INTRO: 1 minute, how Apa got to India ================= */
 function makeFlag(){const b=new Batch();b.add(cyl(.02,.02,1.7,6),0x9a6a3c,[0,.55,0]);const g=new T.BoxGeometry(.95,.58,.02,10,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+Math.sin(p.getX(i)*7)*.05);g.computeVertexNormals();b.add(g,0x0b6b4f,[.49,1.1,0]);b.quiet=true;b.add(cyl(.18,.18,.14,24),0xe0263c,[.45,1.1,0],[1.5708,0,0]);return b.mesh(toon,true)}

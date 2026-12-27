@@ -2,7 +2,9 @@
 
 লাগেজ হাতে আপা, দশটা মিশন, চারটা রাগী ছাগল। একটি কাল্পনিক ব্যঙ্গাত্মক থ্রিডি কার্টুন গেম।
 
-সব সংলাপ ও মিশন বানানো। কণ্ঠ কম্পিউটারের তৈরি, কোনো আসল মানুষের নয়। কোনো দল বা ব্যক্তির সঙ্গে সম্পর্ক নেই।
+এই গেমটি **শুধুই মজার জন্য** তৈরি একটি কাল্পনিক কার্টুন। কোনো ব্যক্তি বা দলকে আঘাত করা এর উদ্দেশ্য নয়। সব সংলাপ ও মিশন বানানো, এটি আসল ঘটনার বিবরণ নয়। কণ্ঠ কম্পিউটারের তৈরি, কোনো আসল মানুষের নয়।
+
+**Just for fun.** This game is a fictional cartoon. It is not meant to hurt any person or party. All dialogue and missions are made up. It is not a record of real events. The voices are computer-made and do not belong to any real person.
 
 খেলুন: https://rokspen-it.github.io/apa-asbe/
 
