@@ -8,6 +8,8 @@
 
 ## Credits
 
+Made by [RokspenIT](https://github.com/Rokspen-IT)
+
 - [three.js](https://threejs.org) r160, MIT licence
 - Baloo Da 2 font, SIL Open Font License 1.1
 - Bangla voices made with [comprehensive-bangla-tts](https://github.com/mobassir94/comprehensive-bangla-tts) models, Apache 2.0
