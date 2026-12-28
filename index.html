@@ -81,9 +81,12 @@ body.scene #say{bottom:calc(7vh + 14px)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 
 /* touch */
+html,body{overscroll-behavior:none}canvas,#hud{touch-action:none}
+@media(max-height:480px){#hud #toast{top:36%}#touch #btns{grid-template-columns:auto auto auto}#touch #btns [data-k=act]{grid-column:1;grid-row:1;max-width:30vw}#touch #btns [data-k=run]{grid-column:2;grid-row:1}#touch #btns [data-k=jump]{grid-column:3;grid-row:1}}
+#touch,#touch *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pad{position:absolute;left:0;bottom:0;width:46%;height:64%;pointer-events:auto;touch-action:none}#touch #stick{pointer-events:none}#stick.far{border-color:var(--pink);background:#e5196e55}
 #stick{position:absolute;left:24px;bottom:28px;width:124px;height:124px;border-radius:50%;background:#06343d80;border:3px solid #fff6;pointer-events:auto;touch-action:none}
 #stick i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:var(--gold)}
-#btns{position:absolute;right:20px;bottom:30px;display:flex;gap:12px}
+#btns{position:absolute;right:20px;bottom:28px;display:grid;grid-template-columns:auto auto;gap:14px;align-items:end;justify-items:end}#btns [data-k=act]{grid-column:1/-1;width:auto;min-width:84px;max-width:44vw;height:auto;min-height:60px;padding:6px 18px;border-radius:30px;background:var(--gold);color:var(--ink);border-color:#fff;font-size:17px;line-height:1.2}#btns [data-k=act][hidden]{display:none}#btns [data-k=jump]{width:84px;height:84px;font-size:18px}
 #btns button{width:68px;height:68px;border-radius:50%;background:#06343db0;border:3px solid #fff6;font-weight:700;font-size:16px;touch-action:none}
 #btns button.on{background:var(--pink)}
 
@@ -95,6 +98,8 @@ body.scene #say{bottom:calc(7vh + 14px)}
 a.made{color:var(--gold);text-decoration:underline;display:inline-block;padding:3px 2px}.by{margin:12px 0 0;font-weight:700}
 a.big{display:inline-block;text-decoration:none}.big.share{background:#0b6b4f;box-shadow:0 5px 0 #053f2e}.big.wa{background:#0f7a3d;box-shadow:0 5px 0 #084a24}.big.fb{background:#1f5fbf;box-shadow:0 5px 0 #113a78}
 #shr{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#021b21c9;overflow:auto}#shr[hidden]{display:none}#shr>div{width:min(560px,100%);background:var(--teal);color:#fff;border:6px solid var(--gold);border-radius:22px;padding:18px 22px;text-align:center}#shr h2{margin:0 0 10px}#shr textarea{width:100%;box-sizing:border-box;font:inherit;font-size:18px;line-height:1.45;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:#06343d;resize:none}#shr .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}#shM{min-height:1.6em;margin:12px 0 0;font-weight:700}#shB{background:none;color:#fff;text-decoration:underline;font-weight:700;padding:8px 16px}
+#card .set{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:700;margin-top:10px}#card .set input{width:190px;height:32px;accent-color:var(--gold)}@media(orientation:landscape){#card .tall{display:none}}
+#card .pad{margin:8px 0 0;font-size:15px}
 #card .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 #card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;margin:12px 0 0;background:var(--deep);border-radius:14px;padding:12px 18px;font-size:16px}
 #card dt{font-weight:700;color:var(--gold)}#card dd{margin:0}
@@ -145,7 +150,7 @@ a.big{display:inline-block;text-decoration:none}.big.share{background:#0b6b4f;bo
   <div id="pick" hidden></div>
   <button id="hold" hidden><i></i><span></span></button>
   <div id="say" hidden><b></b><p></p><small>ক্লিক বা স্পেস চাপলে পরের কথা</small></div>
-  <div id="touch" hidden><div id="stick"><i></i></div><div id="btns"><button data-k="run">দৌড়</button><button data-k="jump">লাফ</button></div></div>
+  <div id="touch" hidden><div id="pad"></div><div id="stick"><i></i></div><div id="btns"><button data-k="act" hidden></button><button data-k="run">দৌড়</button><button data-k="jump">লাফ</button></div></div>
 </div>
 
 <div id="panel" hidden><div id="card"></div></div>
@@ -578,11 +583,11 @@ const G={mode:'menu',w:null,p:null,m:-1,tok:0,yaw:0,pit:.3,dist:4.6,idle:9,heat:
 const store={d:{open:2,stars:{}},load(){try{Object.assign(this.d,JSON.parse(localStorage.getItem('apa-asbe')||'{}'))}catch(e){}},save(){try{localStorage.setItem('apa-asbe',JSON.stringify(this.d))}catch(e){}}};store.load();
 
 class Player{
-  constructor(x,z,ry=0){this.h=makeApa();this.p=V(x,0,z);this.vy=0;this.ry=ry;this.sp=0;this.sta=1;this.puff=false;this.hidden=null;this.stun=this.kx=this.kz=0;this.mul=1;this.on=null;this.down=this.safe=0;this.lock=false;this.st=0;G.w.s.add(this.h.g);this.sync()}
+  constructor(x,z,ry=0){this.h=makeApa();this.p=V(x,0,z);this.vy=0;this.ry=ry;this.sp=0;this.sta=1;this.puff=false;this.hidden=null;this.stun=this.kx=this.kz=0;this.mul=1;this.on=null;this.down=this.safe=0;this.vx=this.vz=this.dx=this.jb=this.air=0;this.dz=1;this.lock=false;this.st=0;G.w.s.add(this.h.g);this.sync()}
   sync(){this.h.g.position.copy(this.p);this.h.g.rotation.y=this.ry}
   carry(){this.bag=this.h.hold(makeCase(),'R',-.12,-.5,0);this.h.carry=true}
-  fall(t){this.stun=t;this.safe=t+.5;this.down=t-.3;this.sp=0}
-  bump(dx,dz,f=7,t=.5){if(this.stun>0||this.safe>0)return false;const l=Math.hypot(dx,dz)||1;this.kx=dx/l*f;this.kz=dz/l*f;this.vy=3.2;this.stun=t;this.safe=t+.9;if(t>=.9)this.down=t-.25;this.sp=0;Snd.tone(150,.25,.2,'square',0,70);Snd.noise(.12,.25,700);return true}
+  fall(t){if(coarse)navigator.vibrate?.([60,40,90]);this.stun=t;this.safe=t+.5;this.down=t-.3;this.sp=0}
+  bump(dx,dz,f=7,t=.5){if(this.stun>0||this.safe>0)return false;const l=Math.hypot(dx,dz)||1;this.kx=dx/l*f;this.kz=dz/l*f;this.vy=3.2;this.stun=t;this.safe=t+.9;if(t>=.9)this.down=t-.25;this.sp=0;if(coarse)navigator.vibrate?.(45);Snd.tone(150,.25,.2,'square',0,70);Snd.noise(.12,.25,700);return true}
   update(dt){
     let mx=0,mz=0,run=false,jump=false;
     if(!this.lock&&!this.hidden){mx=I.x;mz=I.y;run=I.run;jump=I.jump}
@@ -590,15 +595,15 @@ class Player{
     if(this.stun>0){this.stun-=dt;mx=mz=0}
     const L=Math.min(1,Math.hypot(mx,mz));let v=0;
     if(L>.12){const f=[Math.sin(G.yaw),Math.cos(G.yaw)],dx=f[0]*mz-f[1]*mx,dz=f[1]*mz+f[0]*mx,a=Math.atan2(dx,dz);
-      this.ry+=wrap(a-this.ry)*(1-Math.exp(-12*dt));
-      if(this.sta<=0)this.puff=true;if(this.sta>.35)this.puff=false;const go=run&&!this.puff;v=(go?6.6:3.5)*L*(this.mul||1);this.sta=clamp(this.sta+(go?-dt/6:dt/7),0,1);
-      if(G.idle>1.1)G.yaw+=Math.sin(wrap(a-G.yaw))*1.15*dt}
+      this.ry+=wrap(a-this.ry)*(1-Math.exp(-15*dt));this.dx=Math.sin(a);this.dz=Math.cos(a);
+      if(this.sta<=0)this.puff=true;if(this.sta>.35)this.puff=false;const go=run&&!this.puff;v=(go?6.8:4)*L*(this.mul||1);this.sta=clamp(this.sta+(go?-dt/6:dt/7),0,1);
+      if(G.idle>(I.pad?.7:1.3))G.yaw+=Math.sin(wrap(a-G.yaw))*Math.min(1,(G.idle-.7)*2+.2)*(I.pad?1.7:1.35)*dt}
     else this.sta=clamp(this.sta+dt/4,0,1);
-    this.sp=damp(this.sp,v,11,dt);
-    this.p.x+=Math.sin(this.ry)*this.sp*dt;this.p.z+=Math.cos(this.ry)*this.sp*dt;
+    const q=v?14:18;if(this.stun>0)this.vx=this.vz=0;this.vx=damp(this.vx,v*this.dx,q,dt);this.vz=damp(this.vz,v*this.dz,q,dt);this.sp=Math.hypot(this.vx,this.vz);
+    this.p.x+=this.vx*dt;this.p.z+=this.vz*dt;
     if(this.kx||this.kz){this.p.x+=this.kx*dt;this.p.z+=this.kz*dt;const k=Math.exp(-4*dt);this.kx*=k;this.kz*=k;if(Math.hypot(this.kx,this.kz)<.2)this.kx=this.kz=0}
     G.w.push(this.p,.36,this.p.y);
-    const fl=G.w.floor(this.p,this.p.y);if(jump&&this.p.y<=fl+.02){this.vy=5.6;Snd.tone(300,.15,.08,'sine',0,520)}I.jump=false;
+    const fl=G.w.floor(this.p,this.p.y);this.jb=jump?.16:this.jb-dt;this.air=this.p.y<=fl+.02?.12:this.air-dt;if(this.jb>0&&this.air>0&&this.vy<=.5){this.jb=this.air=0;this.vy=5.6;Snd.tone(300,.15,.08,'sine',0,520)}I.jump=false;
     this.vy-=16*dt;this.p.y+=this.vy*dt;if(this.p.y<fl){if(this.p.y<fl-.02&&this.vy>=-1)this.p.y=damp(this.p.y,fl,20,dt);else this.p.y=fl;this.vy=0}
     this.on=this.p.y<=fl+.06?G.w.fc:null;
     const o=this.h.ph;this.h.anim(dt,this.p.y>fl+.1?0:this.sp,G.w.t);if(this.sp>.5&&Math.floor(o/Math.PI)!==Math.floor(this.h.ph/Math.PI))Snd.step();
@@ -607,19 +612,23 @@ class Player{
 
 /* input */
 const I={x:0,y:0,run:false,jump:false,keys:{},jx:0,jy:0,trun:false,
-  poll(){const k=this.keys,a=(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),b=(k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0),n=Math.hypot(a,b)||1;this.x=a/n||this.jx;this.y=b/n||this.jy;this.run=!!(k.ShiftLeft||k.ShiftRight||this.trun)}};
+  poll(){const k=this.keys,a=(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),b=(k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0),n=Math.hypot(a,b)||1;this.x=a/n||this.jx;this.y=b/n||this.jy;this.run=!!(k.ShiftLeft||k.ShiftRight||this.trun||this.far);this.pad=coarse;this.gp()},
+  gp(){let g=null;try{g=[...(navigator.getGamepads?.()||[])].find(q=>q&&q.connected&&q.axes.length>1)}catch(e){}if(!g)return;const z=v=>Math.abs(v||0)<.18?0:(v-Math.sign(v)*.18)/.82,x=z(g.axes[0]),y=z(g.axes[1]),cx=z(g.axes[2]),cy=z(g.axes[3]),b=i=>!!g.buttons[i]?.pressed;
+    if(x||y){this.x=x;this.y=-y;this.pad=true}if(cx||cy)look(cx*7,cy*5,.0065);if(b(6)||b(7)||b(10))this.run=true;const o=this.gb||{};this.gb={0:b(0),1:b(1),2:b(2),9:b(9)};const hit=i=>this.gb[i]&&!o[i];
+    if(hit(0)){if(G.hug||G.sayNext)act();else this.jump=true}if(hit(1)||hit(2))act();if(hit(9))pause()}};
 const coarse=matchMedia('(pointer:coarse)').matches;
 function act(){if(G.mode!=='play')return;if(G.hug){G.hug.tap();return}if(G.sayNext){G.sayNext();return}if(G.scene)return;if(G.near)G.near.go();else if(G.item&&G.item.n>0)G.item.go()}
 addEventListener('keydown',e=>{
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)&&G.mode==='play')e.preventDefault();
   if(e.repeat)return;I.keys[e.code]=true;
   if(G.introEnd){if(e.code==='Escape'||e.code==='Enter')G.introEnd();return}
-  if(G.mode==='play'){if(e.code==='Space'){if(G.hug||G.sayNext)act();else I.jump=true}if(e.code==='KeyE'||e.code==='Enter')act();if(e.code==='Escape'||e.code==='KeyP')pause()}
+  if(G.mode==='play'){if(e.code==='Space'){if(G.hug||G.sayNext)act();else I.jump=true}if(e.code==='KeyE'||e.code==='KeyF'||e.code==='Enter')act();if(e.code==='Escape'||e.code==='KeyP')pause()}
   else if(G.mode==='pause'&&(e.code==='KeyP'||e.code==='Escape'))resume();
   if(e.code==='KeyM')mute();if(G.pick&&/^(Digit|Numpad)[1-3]$/.test(e.code))G.pick(+e.code.slice(-1)-1)});
-addEventListener('keyup',e=>{I.keys[e.code]=false});addEventListener('blur',()=>{I.keys={}});
+addEventListener('keyup',e=>{I.keys[e.code]=false});addEventListener('blur',()=>{I.keys={};I.drop?.()});
 let drag=null;
-const look=(dx,dy,k)=>{G.yaw-=dx*k;G.pit=clamp(G.pit+dy*k,-.12,1.15);G.idle=0};
+const grab=()=>{if(coarse){const d=document.documentElement;if(!document.fullscreenElement)try{d.requestFullscreen?.({navigationUI:'hide'})?.catch?.(()=>{})}catch(e){}return}if(document.pointerLockElement)return;try{cv.requestPointerLock?.()?.catch?.(()=>{})}catch(e){}};
+const look=(dx,dy,k)=>{k*=store.d.cam||1;G.yaw-=dx*k;G.pit=clamp(G.pit+dy*k,-.12,1.15);G.idle=0};
 cv.addEventListener('pointerdown',e=>{Snd.init();if(G.mode!=='play')return;if(G.introEnd)return;if(G.hug||G.sayNext){act();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture?.(e.pointerId);
   if(e.pointerType==='mouse'&&!document.pointerLockElement&&!G.scene){try{const r=cv.requestPointerLock?.();r?.catch?.(()=>{})}catch(_){}}});
 cv.addEventListener('pointermove',e=>{if(G.mode!=='play'||G.scene)return;if(document.pointerLockElement===cv){look(clamp(e.movementX,-120,120),clamp(e.movementY,-120,120),.0024);return}
@@ -629,9 +638,12 @@ cv.addEventListener('wheel',e=>{G.dist=clamp(G.dist+Math.sign(e.deltaY)*.5,2.8,8
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&G.mode==='play'&&!G.scene&&!G.unlock)pause();G.unlock=false});
 const unlock=()=>{if(document.pointerLockElement){G.unlock=true;document.exitPointerLock()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play')pause()});
-if(coarse){$('#touch').hidden=false;const s=$('#stick'),k=s.firstElementChild,mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const l=Math.max(1,Math.hypot(x,y));x/=l;y/=l;I.jx=x;I.jy=-y;k.style.transform=`translate(${x*38}px,${y*38}px)`};
-  s.addEventListener('pointerdown',e=>{s.setPointerCapture(e.pointerId);mv(e)});s.addEventListener('pointermove',e=>{if(s.hasPointerCapture(e.pointerId))mv(e)});for(const n of['pointerup','pointercancel'])s.addEventListener(n,()=>{I.jx=I.jy=0;k.style.transform=''});
-  $('[data-k=run]').addEventListener('pointerdown',e=>{I.trun=!I.trun;e.currentTarget.classList.toggle('on',I.trun)});$('[data-k=jump]').addEventListener('pointerdown',()=>I.jump=true)}
+if(coarse){$('#touch').hidden=false;const s=$('#stick'),k=s.firstElementChild,a=$('#pad');let id=null,ox=0,oy=0;
+  const mv=e=>{const x=(e.clientX-ox)/48,y=(e.clientY-oy)/48,l=Math.hypot(x,y),d=Math.max(1,l);I.jx=x/d;I.jy=-y/d;I.far=l>1.45;s.classList.toggle('far',I.far);k.style.transform=`translate(${x/d*(I.far?50:38)}px,${y/d*(I.far?50:38)}px)`};
+  const end=e=>{if(e&&e.pointerId!==id)return;id=null;I.jx=I.jy=0;I.far=false;s.classList.remove('far');s.style.cssText=k.style.transform=''};I.drop=()=>end();
+  a.addEventListener('pointerdown',e=>{if(id!==null)return;Snd.init();id=e.pointerId;a.setPointerCapture?.(id);const w=innerWidth,H=innerHeight;ox=clamp(e.clientX,70,w*.46);oy=clamp(e.clientY,90,H-66);s.style.cssText=`left:${ox-62}px;top:${oy-62}px;bottom:auto`;mv(e)});
+  a.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});for(const n of['pointerup','pointercancel','lostpointercapture'])a.addEventListener(n,end);
+  $('[data-k=run]').addEventListener('pointerdown',e=>{I.trun=!I.trun;e.currentTarget.classList.toggle('on',I.trun)});$('[data-k=jump]').addEventListener('pointerdown',()=>I.jump=true);$('[data-k=act]').addEventListener('pointerdown',e=>{e.preventDefault();act()})}
 $('#prompt').addEventListener('click',act);$('#say').addEventListener('click',()=>G.sayNext?.());$('#hug').addEventListener('pointerdown',()=>G.hug?.tap());
 $('#bShare').addEventListener('click',()=>share());
 $('#skip').addEventListener('click',()=>G.introEnd?.());
@@ -707,6 +719,8 @@ function hideSpot(w,p,x,z,mesh,o={}){const m=w.add(mesh,x,0,z,o.ry??rnd(0,6));w.
 function crew(w,p,c){
   c={fov:.52,rng:8.5,walk:1.7,run:4.3,keep:2,gain:[.13,.09],decay:.11,leash:24,col:0xffd84d,giveUp:2.6,...c};
   const coneMat=q=>new T.MeshBasicMaterial({color:q,transparent:true,opacity:.5,depthWrite:false,side:T.DoubleSide}),pick=a=>a[Math.floor(Math.random()*a.length)];
+  // thumbs are slower than a mouse, so the meter fills a little slower on phones
+  if(coarse)c.gain=c.gain.map(g=>g*.8);
   const K={ex:0,peak:0,over:false,t0:0,chase:0,bait:[],stop:false};let fl=0;
   $('#expw').firstChild.textContent=c.bar||'ক্যামেরায় ধরা';$('#expw').hidden=false;$('#exp i').style.width='0%';
   K.reps=c.paths.map((path,i)=>{const h=c.make(i);w.add(h.g,path[0][0],0,path[0][1]);const blind=c.blind?.(i);let cn=null;
@@ -716,7 +730,7 @@ function crew(w,p,c){
   G.crew=K;const eye=V(),pe=V();
   K.upd=dt=>{
     if(G.scene||K.over){for(const r of K.reps)r.h.anim(dt,0,w.t);return}
-    K.t0+=dt;c.pre?.(dt);let seen=0,near=0;K.chase=0;pe.set(p.p.x,p.p.y+1.2,p.p.z);const blindAll=p.hidden||c.immune?.();
+    K.t0+=dt;c.pre?.(dt);let seen=0,near=0;K.chase=0;pe.set(p.p.x,p.p.y+1.2,p.p.z);const blindAll=K.t0<3||p.hidden||c.immune?.();
     for(const q of K.bait)q.t-=dt;K.bait=K.bait.filter(q=>q.t>0||(q.off(),false));
     for(const r of K.reps){
       const dx=p.p.x-r.p.x,dz=p.p.z-r.p.z,d=Math.hypot(dx,dz),a=Math.atan2(dx,dz);eye.set(r.p.x,1.5,r.p.z);
@@ -1076,14 +1090,14 @@ function mission7(k,from=0){
   const V7=[[1,0,4,3,1,5,3,0],[2,0,1,5,3,1,4,2],[3,6,3,0,1,3,0,1],[1,3,0,1,4,1,3,0]];
   // ordinary people are out on the street as well
   GR.push({n:'জনগণ',b:'#ff8a2a',L:['ওই যে আপা!','আপা, চালের দাম কত জানেন?','আপা, একটা সেলফি!','ও আপা, শুনেন না!']});let pub=0;
-  const tries=G.tries||0,K=crew(w,p,{k,make(i){const[g,m]=who[i],c=GR[g];if(g===4){const h=makePublic(pub++);if(pub%2){const b=h.hold(makeBroom(),'R',0,-.55,.05);b.rotation.x=1.2}return h}const h=folk({v:V7[g][m],kind:g===2?'panjabi':[4,5].includes(V7[g][m])?'saree':m%2?'panjabi':'tee',c:m%2?0xf4efe2:c.bg,scarf:c.bg,hat:g===2&&m!==3?'tupi':''});if(m===0)h.g.add(banner(c.n,c.bg,c.fg));return h},paths,grp:i=>who[i][1]<4?who[i][0]:-50-i,blind:i=>who[i][1]>0&&who[i][1]<4,blip:i=>GR[who[i][0]].b,bar:'মিছিলে ঘেরাও',touch:1,rng:10,fov:.62,walk:2.2,run:5.1,keep:1.2,gain:[.12,.07],decay:.12,leash:40,giveUp:2.2,lines:i=>GR[who[i][0]].L,lost:['গলির ভিতর ঢুকছে!','আচ্ছা, মিছিল চলুক','সামনে গেলে পাব'],
+  const tries=G.tries||0,K=crew(w,p,{k,make(i){const[g,m]=who[i],c=GR[g];if(g===4){const h=makePublic(pub++);if(pub%2){const b=h.hold(makeBroom(),'R',0,-.55,.05);b.rotation.x=1.2}return h}const h=folk({v:V7[g][m],kind:g===2?'panjabi':[4,5].includes(V7[g][m])?'saree':m%2?'panjabi':'tee',c:m%2?0xf4efe2:c.bg,scarf:c.bg,hat:g===2&&m!==3?'tupi':''});if(m===0)h.g.add(banner(c.n,c.bg,c.fg));return h},paths,grp:i=>who[i][1]<4?who[i][0]:-50-i,blind:i=>who[i][1]>0&&who[i][1]<4,blip:i=>GR[who[i][0]].b,bar:'মিছিলে ঘেরাও',touch:1,rng:10,fov:.62,walk:2.2,run:4.4,keep:1.3,gain:[.08,.04],decay:.13,leash:30,giveUp:1.7,lines:i=>GR[who[i][0]].L,lost:['গলির ভিতর ঢুকছে!','আচ্ছা, মিছিল চলুক','সামনে গেলে পাব'],
     bust:{title:'মিছিলে আটকা!',paper:'দৈনিক রাজপথ',lines:['চার দলের মাঝখানে আপা, সবাই একমত: জ্যাম বেশি','আপার হাতে পাঁচটা লিফলেট','স্লোগানের তালে আপার হাততালি'],tip:'দালানের মাঝের সরু গলি দিয়ে যান। মিষ্টি ছুড়লে মিছিলও থামে।'}});K.chk=!!from;
   const more=sweets(w,p,K,3);more(0,46);more(30,78);more(-30,78);more(0,110);
   // a slogan now and then
   let sl=2;w.ups.push(dt=>{if(G.scene||K.over)return;sl-=dt;if(sl<0){sl=3.2;const r=K.reps[Math.floor(Math.random()*4)*4];if(r.st!=='chase'&&Math.hypot(r.p.x-p.p.x,r.p.z-p.p.z)<34)label(()=>V(r.p.x,3,r.p.z),['চা চাই, চা চাই!','জ্যাম মানি না, মানব না!','আজকের গরম মানি না!','ফুচকায় টক বেশি চাই!'][Math.floor(Math.random()*4)],'',2)}});
   (async()=>{if(!from){cine(true);shot([3,2,1.5],[0,1.2,-3]);await after(.3);await say('আপা','ঢাকা! কত বদলে গেছে। ব্যানার অবশ্য আগের মতোই।');shot([10,6,16],[15,1.5,30]);const r=K.reps[0];shot([r.p.x+5,3.5,r.p.z-6],[r.p.x,1.5,r.p.z]);await say('আপা','চার দিকে চার দল। সবাই নাকি আমাকেই খুঁজছে!');cine(false)}
     toast(from?'চেকপয়েন্ট থেকে আবার':'মিশন ৭: ঢাকার পথে',2.2);const S=[[-22,30,'রিকশাস্ট্যান্ডে মামাকে জিজ্ঞেস করুন','ধানমন্ডি? সোজা গিয়া ডাইনে!'],[22,62,'বইয়ের দোকান থেকে ম্যাপ নিন','ম্যাপের দাম ২০, আপার জন্য ৩০।'],[-22,94,'চায়ের দোকানে খোঁজ নিন','লেকের গেট খোলা, দেরি কইরেন না।']];
-    let i=from?2:0;for(;i<3;i++){const[x,z,t,a]=S[i];goal(`${bn(i+1)}/৩: ${t}`);const h=folk({v:[0,6,2][i],kind:'lungi',c:0xf0ead8,hat:i?'':'gamcha'});h.pose='talk';w.add(h.g,x,0,z,Math.PI);w.ups.push(dt=>h.anim(dt,0,w.t));w.round(x,z,.4);const e=beacon(x,2.8,z);await until(()=>met(p.p,{x,z},2.3));e.off();h.pose='';label(()=>V(x,2.3,z),a,'',3.2);Snd.pick();if(i===1){G.cp=1;K.chk=true;toast('চেকপয়েন্ট')}K.ex=Math.max(0,K.ex-.3)}
+    let i=from?G.s7||2:0;for(;i<3;i++){const[x,z,t,a]=S[i];goal(`${bn(i+1)}/৩: ${t}`);const h=folk({v:[0,6,2][i],kind:'lungi',c:0xf0ead8,hat:i?'':'gamcha'});h.pose='talk';w.add(h.g,x,0,z,Math.PI);w.ups.push(dt=>h.anim(dt,0,w.t));w.round(x,z,.4);const e=beacon(x,2.8,z);await until(()=>met(p.p,{x,z},2.3));e.off();h.pose='';label(()=>V(x,2.3,z),a,'',3.2);Snd.pick();if(i<2){G.s7=i+1;G.cp=1;K.chk=true;toast('চেকপয়েন্ট')}K.ex=Math.max(0,K.ex-.3)}
     goal('ধানমন্ডি লেকের গেটে যান');const e=beacon(0,3,137);await until(()=>p.p.z>135&&Math.abs(p.p.x)<4);e.off();K.end();G.item=null;cine(true);p.p.set(0,0,138);p.ry=Math.PI;p.h.pose='tired';p.sync();shot([1.7,1.7,134.6],[0,1.2,138]);await say('আপা','পা আর চলে না। একটা অটো পেলে নিজেই চালাতাম।');
     finish(k,1+(tries===0)+(K.peak<.6),`সর্বোচ্চ ${bn(Math.round(K.peak*100))}% ঘেরাও, সময় ${bn(Math.round(K.t0))} সেকেন্ড`)})();
 }
@@ -1107,8 +1121,8 @@ function mission8(k){
   const D={x:2.1,z:0,v:0,ry:0,hp:6,inv:0,t:0,cz:-8,horn:0,
     honk(){if(this.horn>0)return;this.horn=.5;for(const f of[415,523])Snd.tone(f,.28,.12,'square');for(const o of TR)if(o.dir>0&&o.z>this.z&&o.z-this.z<16&&Math.abs(o.x-this.x)<2.4){o.off=o.x>=this.x?1.15:-1.15;o.ot=3;if(Math.random()<.5)label(()=>V(o.x,2.8,o.z),['যান যান!','এত তাড়া কীসের?','সাইড দিছি!'][Math.floor(Math.random()*3)],'',1.4)}},
     hit(o,msg){if(this.inv>0)return;this.inv=1.3;this.hp--;this.v=o.dir<0?-4:Math.min(-2.5,-this.v*.35);Snd.noise(.25,.4,500);Snd.tone(110,.3,.25,'square',0,60);$('#flash').style.opacity=.3;toast(msg,1);w.shake=.35;pf(this.x,1,this.z+1,0xffe08a,16);$('#exp i').style.width=(1-this.hp/6)*100+'%'},
-    update(dt){this.t+=dt;this.inv-=dt;this.horn-=dt;const th=I.y,st=I.x;if(I.jump){I.jump=false;this.honk()}const mx=I.run&&!p.puff?17:12.5;p.sta=clamp(p.sta+(I.run&&this.v>5?-dt/5:dt/7),0,1);if(p.sta<=0)p.puff=true;if(p.sta>.35)p.puff=false;
-      const tgt=th>.1?mx*th:th<-.1?-4:0;this.v=damp(this.v,tgt,th<-.1?2.6:th>.1?.95:1.1,dt);this.ry=damp(this.ry,-st*.36*clamp(this.v/6,-1,1),7,dt);this.x+=(Math.sin(this.ry)*this.v)*dt*1.15;this.z=Math.max(-6,this.z+Math.cos(this.ry)*this.v*dt);if(Math.abs(this.x)>8.3){this.x=clamp(this.x,-8.3,8.3);this.v*=Math.exp(-1.4*dt)}
+    update(dt){this.t+=dt;this.inv-=dt;this.horn-=dt;const th=coarse&&!I.keys.KeyW?(I.y<-.55?I.y:1):I.y,st=I.x;if(I.jump){I.jump=false;this.honk()}const mx=I.run&&!p.puff?17:12.5;p.sta=clamp(p.sta+(I.run&&this.v>5?-dt/5:dt/7),0,1);if(p.sta<=0)p.puff=true;if(p.sta>.35)p.puff=false;
+      const tgt=th>.1?mx*th:th<-.1?-4:0;this.v=damp(this.v,tgt,th<-.1?2.6:th>.1?.95:1.1,dt);this.ry=damp(this.ry,-st*.38*clamp(this.v/5,-1,1),10,dt);this.x+=(Math.sin(this.ry)*this.v)*dt*1.15;this.z=Math.max(-6,this.z+Math.cos(this.ry)*this.v*dt);if(Math.abs(this.x)>8.3){this.x=clamp(this.x,-8.3,8.3);this.v*=Math.exp(-1.4*dt)}
       for(const s of sig){s.t+=dt;s.red=s.t%15<6.5&&Math.abs(s.z-this.z)<90;s.L[0].visible=s.red;s.L[1].visible=!s.red}
       for(const o of TR){let v=o.v0;for(const q of TR)if(q!==o&&q.ln===o.ln){const d=(q.z-o.z)*o.dir-(q.L+o.L)/2;if(d>-1&&d<5)v=Math.min(v,d<1.3?0:q.v)}if(o.dir>0){for(const s of sig){const d=s.z-1-o.z-o.L/2;if(s.red&&d>-.5&&d<9)v=d<1?0:Math.min(v,2.5)}}
         const pd=(this.z-o.z)*o.dir-o.L/2-1.3;if(Math.abs(this.x-o.x)<(o.W+1.3)/2&&pd>-.5&&pd<(o.dir>0?6:4))v=Math.min(v,pd<1?0:Math.max(0,this.v*o.dir));
@@ -1122,7 +1136,7 @@ function mission8(k){
       if((this.eng=(this.eng||0)-dt)<0){this.eng=.11;Snd.tone(52+Math.abs(this.v)*5,.12,.045,'sawtooth')}},
     cam(dt){const v=clamp(this.v/17,0,1);this.cx=damp(this.cx??this.x,this.x*.86,5,dt);this.cz=G.snap?this.z-8:damp(this.cz,this.z-7-v*2.2,9,dt);w.shake=Math.max(0,(w.shake||0)-dt);const k=w.shake*.5;cam.position.set(this.cx+Math.sin(w.t*70)*k,4.1+v*.6+Math.cos(w.t*61)*k,this.cz);cam.lookAt(this.x*.92,1.1,this.z+7);G.yaw=0;G.snap=false}};
   $('#expw').firstChild.textContent='অটোর ক্ষতি';$('#exp i').style.width='0%';
-  (async()=>{cine(true);shot([5.6,2,4.6],[2.1,1.2,0]);await after(.3);await say('আপা','লাইসেন্স? দেশ চালাইছি, অটো পারব না?');await say('চালক','আপা, ওইটা আমার অটো! আস্তে!');cine(false);G.drive=D;$('#expw').hidden=false;toast(coarse?'চাকা দিয়ে চালান, লাফ = হর্ন':'W গতি, A/D ঘোরা, Space হর্ন',2.8);const e=beacon(2,3.4,LEN);
+  (async()=>{cine(true);shot([5.6,2,4.6],[2.1,1.2,0]);await after(.3);await say('আপা','লাইসেন্স? দেশ চালাইছি, অটো পারব না?');await say('চালক','আপা, ওইটা আমার অটো! আস্তে!');cine(false);G.drive=D;$('#expw').hidden=false;toast(coarse?'নিজেই চলবে, ডানে-বাঁয়ে টানুন, নিচে টানলে ব্রেক, লাফ = হর্ন':'W গতি, A/D ঘোরা, Space হর্ন',2.8);const e=beacon(2,3.4,LEN);
     let ld=-1;w.ups.push(()=>{const d=Math.max(0,Math.ceil((LEN-D.z)/10)*10);if(d!==ld&&!G.scene){ld=d;goal(`ধানমন্ডি আর ${bn(d)} মিটার`)}if(D.hp<=0&&G.mode==='play'&&!G.scene)busted(k,0,{title:'অটো শেষ!',paper:'ট্রাফিক বার্তা',lines:['আপার অটো এখন জাদুঘরে','গরু ঠিক আছে, অটো নাই','চালক কাঁদছেন, আপা সান্ত্বনা দিচ্ছেন'],tip:'লাল বাতিতে জ্যাম বাঁধে। দুই লেনের ফাঁক দিয়ে আস্তে গলে যান, আর উল্টা লেনে সাবধান।'})});
     await until(()=>D.z>=LEN-2);e.off();$('#expw').hidden=true;cine(true);G.drive=null;D.v=0;car.visible=true;car.rotation.set(0,0,0);shot([D.x+4.2,2.1,D.z+5],[D.x,1.2,D.z]);await say('আপা','জ্যাম পার হলাম! এইটা কিন্তু সত্যিই অর্জন।');finish(k,1+(D.hp>=4)+(D.t<65),`ধাক্কা ${bn(6-D.hp)} বার, সময় ${bn(Math.round(D.t))} সেকেন্ড`)})();
 }
@@ -1259,17 +1273,20 @@ function share(i){Snd.init();unlock();const u=shareUrl(),t=shareText(i),e=$('#sh
   $('#shC').focus({preventScroll:true})}
 function shareBtn(i){const b=document.createElement('button');b.className='big share';b.textContent='শেয়ার করুন';b.onclick=()=>share(i);$('#card .row').append(b)}
 function panel(html,btns){unlock();$('#card').innerHTML=html+'<div class="row"></div>';const r=$('#card .row');btns.forEach(([t,f,alt],i)=>{const b=document.createElement('button');b.className='big'+(alt?' alt':'');b.textContent=t;b.onclick=()=>{Snd.init();$('#panel').hidden=true;f()};r.append(b);if(!i)setTimeout(()=>b.focus({preventScroll:true}),30)});$('#panel').hidden=false}
-function clear(){Voice.stop();G.tok++;G.waits=[];G.spots=[];G.near=null;G.hug=null;G.sayNext=null;G.shot=null;G.item=G.drive=G.pick=null;$('#pick').hidden=true;$('#hold').hidden=true;$('#cap').hidden=$('#cnt').hidden=true;document.body.classList.remove('intro');G.introEnd=null;G.sob=0;G.heat=0;G.labs.forEach(l=>l.e.remove());G.labs=[];$('#say').hidden=$('#hug').hidden=$('#prompt').hidden=$('#expw').hidden=true;$('#toast').style.opacity=0;cv.style.filter='';G.p=null;cine(false);if(G.w){G.w.free();G.w=null}I.keys={};I.jx=I.jy=0;I.jump=false}
+function clear(){Voice.stop();G.tok++;G.waits=[];G.spots=[];G.near=null;G.hug=null;G.sayNext=null;G.shot=null;G.item=G.drive=G.pick=null;$('#pick').hidden=true;$('#hold').hidden=true;$('#cap').hidden=$('#cnt').hidden=true;document.body.classList.remove('intro');G.introEnd=null;G.sob=0;G.heat=0;G.labs.forEach(l=>l.e.remove());G.labs=[];$('#say').hidden=$('#hug').hidden=$('#prompt').hidden=$('#expw').hidden=true;$('#toast').style.opacity=0;cv.style.filter='';G.p=null;cine(false);if(G.w){G.w.free();G.w=null}I.keys={};I.drop?.();I.jx=I.jy=0;I.jump=false}
 function menu(){clear();G.mode='menu';G.m=-1;$('#menu').hidden=false;$('#hud').hidden=true;$('#panel').hidden=true;menuWorld();
   $('#rail').replaceChildren(...MISSIONS.map((m,i)=>{const b=document.createElement('button'),n=store.d.stars[i]||0;const op=openM(i);b.disabled=!op;b.className=op?'open':'lock';b.innerHTML=`<span>মিশন ${bn(i+1)}, ${m.d}</span><b>${m.t}</b><span class="${n?'st':''}">${op?(n?`${bn(n)}/৩ তারা`:'খেলুন'):LOCK+`মিশন ${bn(i)} শেষ করলে খুলবে`}</span>`;b.onclick=()=>brief(i);return b}));
   const nf=MISSIONS.findIndex((m,i)=>!store.d.stars[i]),first=nf<0?0:nf,b=$('#play');b.disabled=false;b.textContent=first?`মিশন ${bn(first+1)} শুরু করুন`:'খেলা শুরু করুন';b.onclick=()=>{Snd.init();brief(first)};const q=$('#bIntro');q.hidden=false;q.onclick=()=>{Snd.init();intro(menu)}}
-const keysHtml=()=>coarse?'<dl><dt>হাঁটা</dt><dd>বাঁ দিকের চাকা</dd><dt>ক্যামেরা</dt><dd>স্ক্রিনে আঙুল টানুন</dd><dt>কাজ</dt><dd>হলুদ বোতাম</dd></dl>':'<dl><dt>WASD বা তীর</dt><dd>হাঁটা</dd><dt>মাউস</dt><dd>ক্যামেরা ঘোরানো (স্ক্রিনে ক্লিক করুন)</dd><dt>Shift</dt><dd>দৌড়</dd><dt>Space</dt><dd>লাফ</dd><dt>E</dt><dd>কাজ করা, লুকানো, মিষ্টি ছোড়া</dd><dt>P</dt><dd>বিরতি</dd></dl>';
+const camHtml=()=>`<label class="set">ক্যামেরার গতি<input type="range" id="camS" min=".4" max="2.2" step=".1" value="${store.d.cam||1}"></label>`;
+addEventListener('input',e=>{if(e.target.id==='camS'){store.d.cam=+e.target.value;store.save()}});
+const keysHtml=()=>keysList()+camHtml();
+const keysList=()=>coarse?'<dl><dt>হাঁটা</dt><dd>স্ক্রিনের বাঁ দিকে আঙুল রেখে টানুন</dd><dt>দৌড়</dt><dd>আঙুল আরও দূরে টানুন, বা দৌড় বোতাম</dd><dt>ক্যামেরা</dt><dd>স্ক্রিনের ডান দিকে টানুন</dd><dt>কাজ</dt><dd>হলুদ বোতাম</dd></dl><p class="pad tall">ফোন আড়াআড়ি ধরলে খেলা সহজ হয়।</p>':'<dl><dt>WASD বা তীর</dt><dd>হাঁটা</dd><dt>মাউস</dt><dd>ক্যামেরা ঘোরানো (স্ক্রিনে ক্লিক করুন)</dd><dt>Shift</dt><dd>দৌড়</dd><dt>Space</dt><dd>লাফ</dd><dt>E</dt><dd>কাজ করা, লুকানো, মিষ্টি ছোড়া</dd><dt>P</dt><dd>বিরতি</dd></dl><p class="pad">গেমপ্যাড লাগালেও খেলা যায়।</p>';
 const openM=i=>i===0||!!store.d.stars[i]||!!store.d.stars[i-1];
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4.500" y="11" width="15" height="10" rx="2.500" fill="currentColor"/></svg>';
-function brief(i){if(!openM(i)){toast('আগের মিশন শেষ করুন');return}Snd.init();const m=MISSIONS[i];panel(`<h2>${m.t}</h2><p>${m.brief}</p>${keysHtml()}`,[['শুরু',()=>{G.tries=0;G.cp=0;start(i)}],['ফিরে যান',()=>{if(G.mode!=='menu')menu()},1]])}
+function brief(i){if(!openM(i)){toast('আগের মিশন শেষ করুন');return}Snd.init();const m=MISSIONS[i];panel(`<h2>${m.t}</h2><p>${m.brief}</p>${keysHtml()}`,[['শুরু',()=>{G.tries=0;G.cp=0;start(i);grab()}],['ফিরে যান',()=>{if(G.mode!=='menu')menu()},1]])}
 function start(i,from=0){clear();G.m=i;G.mode='play';G.pit=.28;G.idle=9;$('#menu').hidden=$('#panel').hidden=true;$('#hud').hidden=false;$('#obj small').textContent=`মিশন ${bn(i+1)}: ${MISSIONS[i].t}`;goal('');MISSIONS[i].run(i,from);G.snap=true}
 function pause(){if(G.mode!=='play'||G.m===-2)return;G.mode='pause';panel('<h2>বিরতি</h2>'+keysHtml(),[['চালিয়ে যান',resume],['আবার শুরু',()=>{G.tries=0;G.cp=0;start(G.m)},1],['মেনু',menu,1]])}
-function resume(){$('#panel').hidden=true;G.mode='play';last=performance.now()}
+function resume(){grab();$('#panel').hidden=true;G.mode='play';last=performance.now()}
 function finish(i,n,line){G.mode='end';Snd.win();store.d.stars[i]=Math.max(store.d.stars[i]||0,n);store.save();const nx=MISSIONS[i+1]?.run;
   panel(`<h2>মিশন সফল!</h2><div class="stars" role="img" aria-label="${bn(n)}/৩ তারা">${[1,2,3].map(q=>star(q<=n)).join('')}</div><p>${line}</p>`,[nx?['পরের মিশন',()=>brief(i+1)]:['মেনু',menu],['আবার খেলুন',()=>{G.tries=0;G.cp=0;start(i)},1]]);shareBtn(i)}
 function busted(i,chk,c={}){G.mode='end';G.tries=(G.tries||0)+1;Snd.lose();const H=c.lines||['লাগেজ হাতে আপা, দেশজুড়ে মিম','আপা ধরা, তবে শুধু ক্যামেরায়','এক্সক্লুসিভ: সীমান্তে আপার দৌড়'];
@@ -1299,7 +1316,7 @@ function step(dt){
     for(const u of [...w.ups]){u(dt);if(G.w!==w)return}
     if(G.mode==='play'){
       const W=G.waits;G.waits=[];for(const q of W){let d;if(q.f)d=q.f(dt);else d=(q.t-=dt)<=0;if(d)q.r();else G.waits.push(q)}
-      if(G.p){let best=null,bd=9;if(!G.scene)for(const s of G.spots){const d=Math.hypot(G.p.p.x-s.x,G.p.p.z-s.z);if(d<s.r&&d<bd){bd=d;best=s}}G.near=best;if(!best&&!G.scene&&G.item&&G.item.n>0)best={text:G.item.text()};const e=$('#prompt'),t=best?(coarse?best.text:`E চাপুন: ${best.text}`):'';if(e.textContent!==t)e.textContent=t;if(e.hidden!==!best)e.hidden=!best;
+      if(G.p){let best=null,bd=9;if(!G.scene)for(const s of G.spots){const d=Math.hypot(G.p.p.x-s.x,G.p.p.z-s.z);if(d<s.r&&d<bd){bd=d;best=s}}G.near=best;if(!best&&!G.scene&&G.item&&G.item.n>0)best={text:G.item.text()};const e=$('#prompt'),t=best?(coarse?best.text:`E চাপুন: ${best.text}`):'';if(e.textContent!==t)e.textContent=t;if(coarse){const b=$('[data-k=act]');e.hidden=true;if(b.textContent!==t)b.textContent=t;if(b.hidden!==!best)b.hidden=!best}else if(e.hidden!==!best)e.hidden=!best;
         $('#sta i').style.width=G.p.sta*100+'%';$('#sta i').style.background=G.p.puff?'#ff8a2a':'';if((mt-=dt)<0&&!G.scene){mt=.05;minimap()}}
       if(toastT>0&&(toastT-=dt)<=0)$('#toast').style.opacity=0;
       const f=$('#flash');if(+f.style.opacity>0)f.style.opacity=Math.max(0,f.style.opacity-dt*2.4)}
